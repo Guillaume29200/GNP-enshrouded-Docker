@@ -1,0 +1,44 @@
+﻿services:
+  enshrouded:
+    image: slymer29/gnp-enshrouded:latest
+    container_name: gnp-enshrouded
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+    ports:
+      - "15636:15636/udp"
+      - "15637:15637/udp"
+
+    environment:
+      GNP_TZ: "Europe/Paris"
+      GNP_PUID: "1000"
+      GNP_PGID: "1000"
+
+      GNP_STEAM_APP_ID: "2278520"
+      GNP_STEAM_USER: "anonymous"
+      GNP_STEAM_PASSWORD: ""
+      GNP_GAME_UPDATE: "true"
+      GNP_VALIDATE_FILES: "false"
+      GNP_INSTALL_DIR: "/opt/games/server"
+
+      GNP_SERVER_NAME: "Mon serveur Enshrouded"
+      GNP_SERVER_PASSWORD: ""
+      GNP_MAX_PLAYERS: "16"
+
+      GNP_GAME_PORT: "15636"
+      GNP_QUERY_PORT: "15637"
+
+      GNP_USE_WINE: "true"
+      GNP_WINEPREFIX: "/opt/wine/enshrouded"
+      GNP_WINEARCH: "win64"
+      GNP_DISPLAY: ":99"
+      GNP_XVFB_RESOLUTION: "1024x768x16"
+      GNP_WINEDEBUG: "-all"
+
+      GNP_START_ARGS: ""
+
+    volumes:
+      - ./data/server:/opt/games/server
+      - ./data/config:/opt/games/config
+      - ./data/wine:/opt/wine
+      - ./data/steamcmd:/opt/steamcmd
